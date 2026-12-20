@@ -36,16 +36,16 @@ begin
     end loop;
     update public.users set role='admin' where id=clients[12];
     for i in 1..10 loop
-        insert into public.developers(name) values(split_part(model_format('Demo User %s',i),' ',1)||' Labs') returning id into dev;
+        insert into public.developers(name) values(split_part(model_names[i],' ',1)||' Labs') returning id into dev;
         insert into public.models(developer_id,name,context_length)
-        values(dev,model_format('Demo User %s',i),case when i<10 then 8192*i end) returning id into item;
+        values(dev,model_names[i],case when i<10 then 8192*i end) returning id into item;
         models_ids[i] := item;
         insert into public.providers(name) values((array['NorthCloud','Baltic Compute','Lake AI','Sun Grid',
             'East Run','Volga Cloud','Peak Compute','Wave Host','Pine Server','Nova Inference'])[i]) returning id into item;
         hosts[i] := item;
-        insert into public.capabilities(name) values(feature_format('Demo User %s',i)) returning id into item;
+        insert into public.capabilities(name) values(feature_names[i]) returning id into item;
         features[i] := item;
-        insert into public.model_categories(name) values(category_format('Demo User %s',i)) returning id into item;
+        insert into public.model_categories(name) values(category_names[i]) returning id into item;
         categories[i] := item;
     end loop;
     for i in 1..10 loop
