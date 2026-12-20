@@ -1,0 +1,9 @@
+*
+!schema.sql
+!seed.sql
+!verify.py
+!scripts/
+!scripts/*.sql
+!tests/
+!tests/*.sql
+!tests/*.py

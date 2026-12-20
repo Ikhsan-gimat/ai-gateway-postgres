@@ -1,0 +1,14 @@
+name: Verify billing and concurrency
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  postgres:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: docker build -t semesterdb-check .
+      - run: docker run --rm --network none semesterdb-check
